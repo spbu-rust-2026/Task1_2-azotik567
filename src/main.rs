@@ -19,12 +19,19 @@ fn main() {
             return;
         }
         if !s.is_empty() && s.chars().all(|c| c.is_ascii_digit()) {
-            let n: u64 = s.parse().unwrap(); // уже проверили, что все цифры — parse не упадёт
-            if n == 0 {
-                println!("NaN");
-                return;
+            match s.parse::<u64>() {
+                Ok(n) if n > 0 => match sum.checked_add(n) {
+                    Some(x) => sum = x,
+                    None => {
+                        println!("NaN");
+                        return;
+                    }
+                },
+                _ => {
+                    println!("NaN");
+                    return;
+                }
             }
-            sum += n;
         } else {
             println!("NaN");
             return;
